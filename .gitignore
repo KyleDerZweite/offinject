@@ -30,3 +30,8 @@ build/
 examples/**/output/
 examples/**/rendered_*.pptx
 examples/**/rendered_*.xlsx
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
