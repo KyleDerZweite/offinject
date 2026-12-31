@@ -1,0 +1,62 @@
+name: Bug Report
+description: Report broken Excel or PowerPoint injection, regressions, or incorrect Office output.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic inputs only. Do not include private workbooks or presentations, customer data, meter IDs, secrets or tokens.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the bug clearly and concretely.
+      placeholder: What happened, and what did you expect instead?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: format
+    attributes:
+      label: Format
+      description: Which offinject domain is affected?
+      options:
+        - Excel (.xlsx)
+        - PowerPoint (.pptx)
+        - CLI
+        - Packaging / CI
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction Steps
+      description: List the smallest sequence that reproduces the issue.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include OS, Python version, offinject version, install method, and Excel/PowerPoint version if relevant.
+      placeholder: Windows 11, Python 3.12, offinject 0.1.0 (or xlinject 0.2.0b2 / ppinject 0.1.0b2), Microsoft 365 Excel/PowerPoint ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: artifacts
+    attributes:
+      label: Logs or Sanitized Samples
+      description: Paste errors, stack traces, or sanitized XML snippets if they help.
+      render: text
+    validations:
+      required: false

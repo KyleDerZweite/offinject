@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/KyleDerZweite/offinject/security/policy
+    about: Please report security issues privately through the repository security policy.
+  - name: Community Discord
+    url: https://discord.gg/hAU3UdtyWr
+    about: Ask questions or discuss usage on Discord.

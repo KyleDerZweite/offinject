@@ -1,0 +1,1 @@
+{"scripts":[{"name":"Setup Worktree","command":"just setup","runOnWorktreeCreate":true},{"name":"Check","command":"just check-changed"},{"name":"Test","command":"just test"}]}

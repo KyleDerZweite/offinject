@@ -1,0 +1,114 @@
+[project]
+name = "offinject"
+version = "0.1.0"
+description = "Surgical OOXML injection for Excel (.xlsx) cells and PowerPoint (.pptx) template slides, without rebuilding the document object model."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "KyleDerZweite and offinject contributors" }
+]
+license = { file = "LICENSE" }
+license-files = ["LICENSE"]
+keywords = [
+  "python",
+  "ooxml",
+  "office-open-xml",
+  "xlsx",
+  "excel",
+  "spreadsheetml",
+  "pptx",
+  "powerpoint",
+  "presentationml",
+  "xml-parsing",
+  "lxml",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Typing :: Typed",
+  "Intended Audience :: Developers",
+  "Topic :: Office/Business",
+  "Topic :: Office/Business :: Office Suites",
+  "Topic :: Office/Business :: Financial :: Spreadsheet",
+  "Topic :: Text Processing :: Markup :: XML",
+]
+dependencies = [
+  "lxml>=5.2"
+]
+
+[project.urls]
+Homepage = "https://github.com/KyleDerZweite/offinject"
+Repository = "https://github.com/KyleDerZweite/offinject"
+Issues = "https://github.com/KyleDerZweite/offinject/issues"
+Documentation = "https://github.com/KyleDerZweite/offinject/blob/main/docs/README.md"
+Changelog = "https://github.com/KyleDerZweite/offinject/releases"
+
+[project.scripts]
+offinject = "offinject.cli:main"
+xlinject-write-cells = "offinject.xlsx.cli:legacy_main"
+
+[dependency-groups]
+dev = [
+  "build>=1.5.0",
+  "lxml-stubs>=0.5.1",
+  "mypy>=2.1.0",
+  "pre-commit>=4.6.0",
+  "pytest>=9.0.3",
+  "ruff>=0.15.13",
+  "twine>=7.0.0",
+  "openpyxl>=3.1",
+]
+
+[build-system]
+requires = ["hatchling>=1.29.0"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+required-version = ">=0.11.16"
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/offinject"]
+
+[tool.hatch.build.targets.sdist]
+# Ship source inputs explicitly so local environments, caches and the bundled
+# virtual environments never enter release archives.
+only-include = [
+  "src/offinject",
+  "tests",
+  "examples",
+  "docs",
+  "scripts",
+  "assets",
+  "README.md",
+  "CONTRIBUTING.md",
+  "CODE_OF_CONDUCT.md",
+  "SECURITY.md",
+  "LICENSE",
+  "pyproject.toml",
+  "uv.lock",
+  ".python-version",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# Keep the existing lint policy stable as Ruff defaults evolve.
+select = ["E4", "E7", "E9", "F"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
